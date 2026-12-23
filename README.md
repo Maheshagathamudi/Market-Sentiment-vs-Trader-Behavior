@@ -1,41 +1,45 @@
 # Market Sentiment vs Trader Behavior
 
-This project explores how market sentiment (Fear vs Greed) impacts trader behavior in terms of profitability, trading volume, and activity. Using historical trading data and the Fear-Greed Index, we analyze and visualize the relationship between emotional market conditions and actual trading outcomes.
+An exploratory Python notebook examining how historical trading activity and closed profit/loss (PnL) relate to the Fear-Greed Index through data cleaning, date alignment, aggregation, and visualization.
 
----
+## Analysis workflow
 
-## 📊 Project Objectives
+1. Load historical trade records and daily sentiment observations.
+2. Normalize column names, parse timestamps, and merge trades and sentiment classifications by date.
+3. Compare distributions of closed PnL, total token volume, and trade counts by sentiment classification.
+4. Chart daily mean PnL, sentiment over time, and the overall PnL distribution.
 
-- Correlate market sentiment with trader profitability and volume.
-- Visualize how "fear" and "greed" periods affect trading decisions.
-- Extract actionable insights from merged historical and sentiment data.
+## Repository contents
 
+| Path | Purpose |
+| --- | --- |
+| [notebook_1.ipynb](notebook_1.ipynb) | Analysis code and stored notebook outputs |
+| [csv_files/](csv_files/) | Input CSV placeholders (currently empty) |
+| [outputs/](outputs/) | Existing visualization screenshots |
+| [ds_report.pdf](ds_report.pdf) | Project report |
 
-## ## 📁 Folder Structure
+## Local setup
 
-- `project/`
-  - `csv_files/`: `fear_greed_index.csv`, `historical_data.csv`
-  - `outputs/`: `pnl_by_sentiment.png`, `volume_by_sentiment.png`, `trade_count_by_sentiment.png`, `daily_avg_pnl.png`, `sentiment_over_time.png`, `pnl_distribution.png`
-  - Files: `notebook_1.ipynb`, `ds_report.pdf`, `README.md`
+```bash
+git clone https://github.com/Maheshagathamudi/Market-Sentiment-vs-Trader-Behavior.git
+cd Market-Sentiment-vs-Trader-Behavior
+python -m pip install pandas matplotlib seaborn notebook
+jupyter notebook notebook_1.ipynb
+```
 
+### Required data
 
-## 📌 Key Visualizations
+Both checked-in CSV files are empty. Supply suitable datasets that you have permission to use before attempting a full rerun:
 
-- 📈 PnL by Sentiment
-- 📊 Volume vs Sentiment
-- 🔁 Trade Count vs Sentiment
-- 🗓️ Daily Avg PnL
-- 📉 Sentiment Trend Over Time
+- `csv_files/fear_greed_index.csv`: columns `date`, `classification`, `value`.
+- `csv_files/historical_data.csv`: columns `Timestamp IST`, `Closed PnL`, `Size Tokens` (underscore variants are also accepted). The timestamp parser expects `DD-MM-YYYY HH:MM`.
 
----
+The notebook was originally written for Colab and loads files from `/content/`. To use local files, change the two `pd.read_csv` paths in the loading cell to the paths above. Execute all cells in order. Generated plots are saved in `outputs/`.
 
-## 🧰 Tools Used
+## Limitations
 
-- Python (Pandas, Matplotlib, Seaborn)
-- Jupyter Notebook / Google Colab
-- Git & GitHub
-  
-## ✍️ Author
-Mahesh Agathamudi
-📧 maheshagathamudi@gmail.com
-🌐 https://github.com/Maheshagathamudi
+The existing notebook and report record exploratory work, but the results cannot currently be reproduced from the repository alone because the original data is missing. Associations between sentiment and outcomes do not establish causation. This project is for data analysis practice, not market forecasting or investment decision-making.
+
+## Author
+
+[Agathamudi Mahesh](https://github.com/Maheshagathamudi)
